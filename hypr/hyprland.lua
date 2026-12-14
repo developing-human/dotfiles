@@ -180,8 +180,19 @@ hl.bind("SUPER + T", function()
 		"kill `pgrep -a alacritty | grep \"alacritty --class tasks\" | cut -d ' ' -f 1` || ~/.config/hypr/scripts/open_tasks.sh"
 	)
 end)
+--
+-- Open Zen on workspace 2, or focus it if already open
 hl.bind("SUPER + W", function()
-	hl.exec_cmd("[workspace 2] (pgrep zen || zen-browser) && hyprctl dispatch focuswindow class:zen")
+	for _, window in pairs(hl.get_windows()) do
+		if window.class == "zen" then
+			hl.dispatch(hl.dsp.focus({ window = window }))
+			return
+		end
+	end
+
+	hl.dispatch(hl.dsp.exec_cmd("zen-browser", {
+		workspace = "2",
+	}))
 end)
 hl.bind("SUPER + H", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
