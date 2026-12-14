@@ -143,7 +143,7 @@ hl.window_rule({
 })
 
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
-hl.window_rule({ match = { class = "obsidian" }, fullscreen = true, workspace = "11" })
+hl.window_rule({ match = { class = "md.obsidian.Obsidian" }, fullscreen = true, workspace = "11" })
 hl.window_rule({ match = { class = "tidal-hifi" }, fullscreen = true, workspace = "12" })
 hl.window_rule({
 	match = { title = "Graphics Playground" },
